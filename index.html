@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Tasks</title>
+
+  <style>
+
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f6d8e7;
+      padding: 40px 20px;
+    }
+
+    section{
+      margin-bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h2{
+      margin-bottom: 30px;
+      color: #000000;
+      font-size: 32px;
+    }
+
+    /* ================= TASK 1 ================= */
+
+    .load{
+      display: flex;
+      gap: 12px;
+    }
+
+    .dot{
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      animation: rotate 1.3s infinite alternate;
+    }
+
+    .dot1{
+      background: #d47db0;
+    }
+
+    .dot2{
+      background: #5f0439;
+      animation-delay: 0.2s;
+    }
+
+    .dot3{
+      background: #1a0511;
+      animation-delay: 0.4s;
+    }
+
+    @keyframes rotate {
+      0%{
+        transform: translateY(0);
+      }
+
+      100%{
+        transform: translateY(-30px);
+      }
+    }
+
+
+    /* ================= TASK 2 ================= */
+
+    .title{
+      margin-bottom: 20px;
+      color: #7a114f;
+    }
+
+    .card{
+      width: 340px;
+      background: rgb(233, 167, 207);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0px 10px 40px rgba(0,0,0,0.4);
+      transition: all 0.5s ease;
+      position: relative;
+    }
+
+    .card:hover{
+      transform: rotate(3deg) scale(1.03);
+    }
+
+    .card img{
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover img{
+      transform: scale(1.5);
+    }
+
+    .overlay{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      display: flex;
+      align-items: center;
+      padding: 20px;
+      transition: all 0.5s ease;
+    }
+
+    .overlay p{
+      color: white;
+      font-size: 15px;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+    }
+
+    .card:hover .overlay p{
+      transform: translateY(0);
+    }
+
+    .info{
+      padding: 15px;
+      text-align: center;
+    }
+
+    .info h3{
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .btn{
+      background: #00ff88;
+      color: black;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transform: translateY(60px);
+      opacity: 0;
+      transition: all 0.4s ease;
+      margin-top: 10px;
+    }
+
+    .card:hover .btn{
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+
+    /* ================= TASK 3 ================= */
+
+    .clock{
+      width: 300px;
+      height: 300px;
+      border: 18px solid #00ffcc;
+      border-radius: 50%;
+      position: relative;
+      background: #112233;
+      box-shadow: 0 0 40px rgba(0,255,204,0.6);
+    }
+
+    .hand{
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform: translateX(-50%);
+      transform-origin: bottom center;
+      border-radius: 50px;
+    }
+
+    .hour{
+      width: 8px;
+      height: 80px;
+      background: #fff;
+      transform: translateX(-50%) rotate(300deg);
+      z-index: 3;
+    }
+
+    .minute{
+      width: 6px;
+      height: 110px;
+      background: #ccc;
+      transform: translateX(-50%) rotate(120deg);
+      z-index: 4;
+    }
+
+    .second{
+      width: 3px;
+      height: 120px;
+      background: #ff0066;
+      transform: translateX(-50%) rotate(200deg);
+      z-index: 5;
+    }
+
+    .center{
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 18px;
+      height: 18px;
+      background: #00ffcc;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      box-shadow: 0 0 10px #00ffcc;
+    }
+
+    .number{
+      position: absolute;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .num12{
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .num3{
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .num6{
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .num9{
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ================= TASK 1 ================= -->
+
+  <section>
+
+    <h2>Task 1 - Loading Animation</h2>
+
+    <div class="load">
+      <div class="dot dot1"></div>
+      <div class="dot dot2"></div>
+      <div class="dot dot3"></div>
+    </div>
+
+  </section>
+
+
+  <!-- ================= TASK 2 ================= -->
+
+  <section>
+
+    <h2>Task 2 - Product Card</h2>
+
+    <h1 class="title">Elegance in Every Spray</h1>
+
+    <div class="card">
+
+      <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=800&auto=format&fit=crop" alt="Perfume">
+
+      <div class="overlay">
+        <p>عرض خاص - خصم 30%</p>
+      </div>
+
+      <div class="info">
+        <h3>French Factor Soul Luxury Perfume For Women</h3>
+
+        <button class="btn">Add To Cart</button>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ================= TASK 3 ================= -->
+
+  <section>
+
+    <h2>Task 3 - Analog Clock</h2>
+
+    <div class="clock">
+
+      <div class="hand hour"></div>
+
+      <div class="hand minute"></div>
+
+      <div class="hand second"></div>
+
+      <div class="center"></div>
+
+      <div class="number num12">12</div>
+      <div class="number num3">3</div>
+      <div class="number num6">6</div>
+      <div class="number num9">9</div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>
